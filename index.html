@@ -104,4 +104,78 @@
   const hdr=document.querySelector('#searchform');
   if(hdr){const form=document.querySelector('#tsf');if(form)form.appendChild(node('<span class="dm-search-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg></span>'));hdr.appendChild(node('<span class="dm-mobile-bell" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M18 8a6 6 0 00-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9M10 21h4"/></svg></span>'));}
 })();
-</script></body></html>
+</script><style id="dm-finetune">
+.dm-related{display:none!important}
+@media screen and (max-width:700px){
+html{scrollbar-width:none!important}
+html::-webkit-scrollbar,body::-webkit-scrollbar{width:0!important;display:none!important}
+#searchform{height:92px!important;min-height:92px!important;padding-bottom:0!important}
+#tsf{height:40px!important;min-height:40px!important;border:0!important;box-shadow:none!important;background:#4b4f54!important}
+#tsf .A8SBwf{height:40px!important;min-height:40px!important;border:0!important;box-shadow:none!important;background:transparent!important}
+#tsf textarea[name=q]{padding-left:26px!important}
+.dm-search-icon{top:8px!important;left:17px!important}
+#rcnt{margin-top:-38px!important}
+#tw-plp{height:46px!important;min-height:46px!important;border-top:0!important;padding:0 12px!important}
+#tw-plp #tw-sl,#tw-plp #tw-tl{height:44px!important}
+#tw-plp #tw-swap{height:44px!important}
+#tw-ob{gap:0!important;row-gap:0!important}
+#ug2DDb,#tw-source{height:100px!important;min-height:100px!important}
+#tw-source{padding:11px 14px 38px!important}
+#tw-target{height:101px!important;min-height:101px!important;padding:5px 14px!important}
+#tw-target #kAz1tf{padding:0!important;width:100%!important;max-width:100%!important;min-width:0!important;flex:1!important}
+#tw-smenu{right:60px!important;bottom:3px!important}
+.dm-source-camera{right:7px!important;bottom:3px!important}
+.dm-target-feedback{right:14px!important;bottom:9px!important}
+.dm-camera-banner{height:62px!important;min-height:62px!important;padding:8px 14px!important}
+.dm-camera-pill{box-sizing:border-box!important;height:36px!important;min-height:36px!important;font-size:13px!important;padding:6px 9px!important;border-radius:32px!important}
+.dm-camera-text{font-size:14px!important;line-height:1.32!important;max-width:50%!important}
+#rso .dm-first-result{margin-top:-26px!important;padding:0!important}
+#rso .dm-first-result .yuRUbf .b8lM7{display:block!important}
+#rso .dm-first-result .yuRUbf .V9tjod{display:block!important;transform:none!important}
+#rso .dm-first-result a.zReHs>h3,#rso .dm-first-result a.zReHs>.vY3ugf{transform:none!important}
+#rso .dm-first-result a.zReHs{display:flex!important;flex-direction:column!important;align-items:stretch!important;text-decoration:none!important}
+#rso .dm-first-result a.zReHs>.vY3ugf{order:1!important;display:block!important;margin:0 0 10px!important}
+#rso .dm-first-result a.zReHs>.dm-recent{order:2!important;margin:0 0 5px!important}
+#rso .dm-first-result a.zReHs>h3{order:3!important;display:block!important;margin:0 0 3px!important;padding:0!important}
+#rso .dm-first-result a.zReHs>br{display:none!important}
+#rso .dm-first-result .B6fmyf{display:none!important}
+#rso .dm-first-result .vY3ugf .q0vns{display:flex!important;align-items:center!important;gap:10px!important}
+#rso .dm-first-result .vY3ugf .XNo5Ab{width:27px!important;height:27px!important}
+#rso .dm-first-result .vY3ugf .VuuXrf{font-size:14px!important;color:#e8eaed!important}
+#rso .dm-first-result .vY3ugf cite{font-size:12px!important;color:#bfc1c5!important}
+#rso .dm-first-result .N54PNb{padding:0!important}
+#rso .dm-first-result .VwiC3b{font-size:14px!important;line-height:1.44!important;-webkit-line-clamp:unset!important;line-clamp:unset!important;display:block!important;overflow:visible!important;max-height:none!important}
+#rso .dm-first-result .yuRUbf{margin:0!important}
+#rso .dm-first-result .wHYlTd{margin-bottom:0!important}
+.dm-related{display:block!important;padding:18px 14px 20px;margin:-18px -12px 0;border-top:7px solid #171717;background:#202124;color:#e8eaed}
+.dm-related h2{font:500 18px/1.4 Arial,sans-serif!important;margin:0 0 15px}
+.dm-related a{display:flex;align-items:center;justify-content:space-between;gap:12px;color:#bdc1c6!important;font:15px/1.35 Arial,sans-serif!important;text-decoration:none;padding:10px 0;border-bottom:1px solid #3c4043}
+.dm-related svg{flex:none;width:18px;height:18px;stroke:#9aa0a6}
+#rso>.MjjYud:nth-of-type(n+5),#rso>.ULSxyf:not(:first-of-type){display:none!important}
+}
+</style><script id="dm-finetune-script">(()=>{
+'use strict';
+const from=document.querySelector('#tw-sl'),to=document.querySelector('#tw-tl');
+if(from&&to){
+from.dataset.lang='pt';to.dataset.lang='en';
+const sl=from.querySelector('.source-language>span');
+if(sl){sl.textContent='Português';sl.setAttribute('aria-label','Português do Brasil, idioma de origem')}
+const tl=to.querySelector('.target-language');
+if(tl){tl.textContent='Inglês';tl.setAttribute('aria-label','Traduzir texto para inglês')}
+const textarea=document.querySelector('#tw-source-text-ta');if(textarea)textarea.lang='pt-BR';
+const targetText=document.querySelector('#tw-target-text .b1V2qd');if(targetText)targetText.lang='en';
+}
+const title=Array.from(document.querySelectorAll('#rso h3')).find(el=>el.textContent.trim()==='Google Tradutor');
+const result=title&&title.closest('.wHYlTd');
+if(result){
+result.classList.add('dm-first-result');
+const link=title.closest('a.zReHs'),badge=result.querySelector('.dm-recent');
+if(link&&badge){link.insertBefore(badge,title)}
+const card=result.closest('.MjjYud');
+if(card&&!document.querySelector('.dm-related')){
+const related=document.createElement('section');related.className='dm-related';related.setAttribute('aria-label','Pesquisas relacionadas');
+related.innerHTML='<h2>Outras pessoas pesquisaram</h2><a href="https://www.google.com/search?q=google+tradutor+portugu%C3%AAs+para+ingl%C3%AAs">Google Tradutor português para inglês<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg></a><a href="https://www.google.com/search?q=google+tradutor+portugu%C3%AAs+para+portugu%C3%AAs">Google Tradutor português para português<svg viewBox="0 0 24 24" fill="none" stroke-width="2"><circle cx="10" cy="10" r="6"/><path d="m15 15 5 5"/></svg></a>';
+card.insertAdjacentElement('afterend',related);
+}
+}
+})();</script></body></html>
