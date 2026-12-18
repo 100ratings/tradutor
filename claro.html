@@ -124,4 +124,56 @@ document.addEventListener('keydown',firstInteraction);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')acquireWakeLock()});
 window.addEventListener('pageshow',acquireWakeLock);
 })();
-</script></body></html>
+</script>
+<style id="dm-responsive-polish-20261218">
+/* Remove leftover empty Google feedback from the source-only translator */
+#tw-container .msEwv { display: none !important; }
+
+/* Very small phones: prevent the camera promotion label from being crushed */
+@media screen and (max-width: 350px) {
+  .QOkuBc {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    padding: 12px 16px !important;
+    box-sizing: border-box !important;
+  }
+  .QOkuBc .yWIzWe {
+    flex: none !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    padding: 0 !important;
+    height: auto !important;
+    max-height: none !important;
+    text-align: center !important;
+    line-height: 19px !important;
+  }
+  .QOkuBc .iFrQv {
+    flex: none !important;
+    width: auto !important;
+    min-width: 0 !important;
+    max-width: 100% !important;
+    margin: 0 auto !important;
+    padding: 0 12px !important;
+    height: 36px !important;
+    box-sizing: border-box !important;
+  }
+}
+
+/* The original saved Google desktop breakpoint starts at 441px; reserve
+   full height for microphone and camera to avoid spilling into the next item */
+@media screen and (min-width: 441px) {
+  #tw-ob { display: block !important; }
+  #tw-ob > #ug2DDb { width: 100% !important; min-height: 126px !important; display: block !important; box-sizing: border-box !important; }
+  #tw-source { min-height: 126px !important; width: 100% !important; box-sizing: border-box !important; }
+  #tw-smenu { bottom: 0 !important; right: 0 !important; }
+}
+
+/* Avoid oversized stretched-out translation and search cards on tablet/desktop */
+@media screen and (min-width: 920px) {
+  body.srp { max-width: 920px !important; margin-inline: auto !important; }
+}
+</style>
+</body></html>
