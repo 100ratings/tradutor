@@ -10,14 +10,14 @@ try{
  if(appPaths.indexOf(path)===-1||!active||!knownAlias){
   document.documentElement.style.visibility='hidden';
   window.__dmRootRedirecting=true;
-  location.replace('https://www.google.com/search?q=google+tradutor');
+  location.replace('https://translate.google.com.br/');
  }else{
   sessionStorage.removeItem('dmTranslatorActive');
  }
 }catch(error){
  document.documentElement.style.visibility='hidden';
  window.__dmRootRedirecting=true;
- location.replace('https://www.google.com/search?q=google+tradutor');
+ location.replace('https://translate.google.com.br/');
 }
 })();</script><script id="dm-theme-bootstrap">
 (function(){
@@ -444,7 +444,7 @@ g-full-page-view.dm-language-picker-active .language_list_tl_list{position:absol
 (()=>{
 if(window.__dmRootRedirecting)return;
 if(window.__dmRootRedirecting)return;
-const VERSION="1.0.17";
+const VERSION="1.0.18";
 let busy=false;
 function newer(a,b){const x=a.split(".").map(Number),y=b.split(".").map(Number);for(let i=0;i<3;i++){if(x[i]!==y[i])return x[i]>y[i]}return false}
 async function check(auto){
