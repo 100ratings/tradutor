@@ -88,7 +88,7 @@ function toggleTheme() {
   sessionStorage.setItem('dm-theme-draft',JSON.stringify({text:textarea.value,language:selector.value,scrollY:window.scrollY}));
   localStorage.setItem('dm-theme-choice',next);
  } catch(error){}
- window.location.replace(next==='light'?'./claro.html':'./');
+ window.location.replace((next==='light'?'./claro.html':'./')+location.search);
 }
 try {
  const draft=JSON.parse(sessionStorage.getItem('dm-theme-draft')||'null');
@@ -361,7 +361,7 @@ g-full-page-view.dm-language-picker-active .language-list{position:static!import
 g-full-page-view.dm-language-picker-active .language_list_tl_list{position:absolute!important;top:56px!important;bottom:0!important;left:0!important;right:0!important;height:auto!important;max-height:none!important;overflow-y:auto!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important;z-index:2!important}
 </style><script id="dm-version-check">
 (()=>{
-const VERSION="1.0.5";
+const VERSION="1.0.6";
 const badge=document.createElement("button");
 badge.type="button";badge.textContent="v"+VERSION;
 badge.style.cssText="position:fixed;bottom:calc(8px + env(safe-area-inset-bottom,0px));right:8px;z-index:2147483647;background:#555;color:white;border:0;border-radius:5px;padding:5px 8px;font:12px Arial;opacity:.85";
@@ -373,4 +373,11 @@ async function check(auto){badge.textContent="v"+VERSION+" · verificando";try{c
 badge.addEventListener("click",()=>{if(remote&&newer(remote,VERSION))apply();else check(false)});
 check(true);
 })();
-</script></body></html>
+</script><style id="dm-picker-original-colors">
+g-full-page-view.dm-language-picker-active .language_list_tl_list{scrollbar-width:none!important;-ms-overflow-style:none!important}
+g-full-page-view.dm-language-picker-active .language_list_tl_list::-webkit-scrollbar{display:none!important;width:0!important;height:0!important}
+g-full-page-view.dm-language-picker-active,g-full-page-view.dm-language-picker-active>[role=dialog],g-full-page-view.dm-language-picker-active .gE7Zs,g-full-page-view.dm-language-picker-active .language-list,g-full-page-view.dm-language-picker-active .tw-lliw,g-full-page-view.dm-language-picker-active .tw-llsb,g-full-page-view.dm-language-picker-active .tw-sb-cont,g-full-page-view.dm-language-picker-active .yFKHIf{background:#202124!important}
+g-full-page-view.dm-language-picker-active #tl_list-search-box{background:#202124!important;color:#bdc1c6!important}
+g-full-page-view.dm-language-picker-active .tw-lliw.item-selected .language_list_item_checkmark{background-image:url('https://www.gstatic.com/images/icons/material/system/2x/done_white_24dp.png')!important;opacity:.54!important}
+g-full-page-view.dm-language-picker-active .tw-lliw.item-selected .language_list_item_checkmark:after{content:none!important}
+</style></body></html>
