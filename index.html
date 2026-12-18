@@ -110,4 +110,27 @@ update();
   window.addEventListener('pageshow', () => acquire());
 })();
 </script>
+
+<style id="dm-clickable-source-visited-fix">
+/* Keep search results styled as unvisited regardless of browser history */
+#rso a:visited { color: var(--JKqx2, #99c3ff) !important; }
+#rso a:visited h3 { color: var(--JKqx2, #99c3ff) !important; }
+#ug2DDb { cursor: text; }
+</style>
+
+<script id="dm-click-anywhere-to-type">
+(() => {
+  'use strict';
+  const source = document.getElementById('ug2DDb');
+  const field = document.getElementById('tw-source-text-ta');
+  const submit = document.getElementById('dm-submit');
+  if (!source || !field) return;
+  source.addEventListener('click', event => {
+    if (event.target === field || (submit && submit.contains(event.target))) return;
+    // Inactive microphone and camera icons behave like the input area
+    event.preventDefault();
+    field.focus({ preventScroll: true });
+  }, true);
+})();
+</script>
 </body></html>
