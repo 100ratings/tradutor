@@ -263,29 +263,9 @@ const codeFor=new Map(languages.map(([code,name])=>[name,code]));
 const normalized=t=>String(t||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase('pt-BR').trim();
 const recentRow=recent.querySelector('.tw-lliw'),recentLabel=recentRow?.querySelector('.language_list_item');
 const none=document.createElement('div');none.id='dm-language-empty-result';none.textContent='Nenhum idioma encontrado';none.hidden=true;all.appendChild(none);
+// Detach the picker from captured Google layout and its clipping ancestors.
+document.body.appendChild(panel);
 let returnFocus;
-// Explicit touch scrolling fallback for iOS WebKit when native scrolling is blocked.
-let drag=null, suppressClickUntil=0;
-langBox.addEventListener('touchstart',e=>{
- if(e.touches.length!==1){drag=null;return}
- const t=e.touches[0];drag={x:t.clientX,y:t.clientY,last:t.clientY,moved:false};
-},{passive:true});
-langBox.addEventListener('touchmove',e=>{
- if(!drag||e.touches.length!==1)return;
- const t=e.touches[0];
- if(!drag.moved&&Math.abs(t.clientY-drag.y)<6)return;
- drag.moved=true;
- if(e.cancelable)e.preventDefault();
- langBox.scrollTop+=drag.last-t.clientY;
- drag.last=t.clientY;
- suppressClickUntil=Date.now()+400;
-},{passive:false});
-function endDrag(){if(drag?.moved)suppressClickUntil=Date.now()+400;drag=null}
-langBox.addEventListener('touchend',endDrag,{passive:true});
-langBox.addEventListener('touchcancel',endDrag,{passive:true});
-langBox.addEventListener('click',e=>{
- if(Date.now()<suppressClickUntil){e.preventDefault();e.stopImmediatePropagation()}
-},true);
 function reflect(){
 const active=select.options[select.selectedIndex]?.text||'Inglês';
 if(recentLabel){recentLabel.textContent=active;recentLabel.setAttribute('aria-label',active+' (selecionado)')}
@@ -372,4 +352,11 @@ g-full-page-view.dm-language-picker-active .language_list_tl_list .tw-lliw {
  touch-action: pan-y !important;
 }
 </style>
-</body></html>
+<style id="dm-ios-scroll-layout">
+html.dm-language-menu-open,html.dm-language-menu-open body{overflow:auto!important}
+g-full-page-view.dm-language-picker-active{position:fixed!important;inset:0!important;height:100%!important;height:100dvh!important;overflow:visible!important}
+g-full-page-view.dm-language-picker-active>[role=dialog]{position:absolute!important;inset:0!important;overflow:visible!important}
+g-full-page-view.dm-language-picker-active .gE7Zs{position:static!important;overflow:visible!important}
+g-full-page-view.dm-language-picker-active .language-list{position:static!important;overflow:visible!important}
+g-full-page-view.dm-language-picker-active .language_list_tl_list{position:absolute!important;top:56px!important;bottom:0!important;left:0!important;right:0!important;height:auto!important;max-height:none!important;overflow-y:auto!important;touch-action:pan-y!important;-webkit-overflow-scrolling:touch!important;z-index:2!important}
+</style></body></html>
