@@ -47,7 +47,7 @@ const translate=()=>{
  if(!content){textarea.focus();return}
  const language=selector.value||'en';
  const url='https://translate.google.com/?sl=pt&tl='+encodeURIComponent(language)+'&text='+encodeURIComponent(content)+'&op=translate';
- window.location.assign(url);
+ window.location.replace(url);
 };
 textarea.addEventListener('input',update);
 textarea.addEventListener('keydown',e=>{
@@ -63,4 +63,51 @@ wrap.addEventListener('click',e=>{if(e.target!==btn)textarea.focus()});
 const form=textarea.closest('form');if(form)form.addEventListener('submit',e=>{e.preventDefault();translate()});
 update();
 })();
-</script></body></html>
+</script>
+<style id="dm-hide-empty-translation">
+/* Only remove the original, unpopulated output panel, including its Feedback footer */
+#tw-ob > .MUVfOb { display:none !important; }
+#tw-target { display:none !important; }
+#ow18 > .msEwv { display:none !important; }
+</style>
+
+<script id="dm-screen-wake-lock">
+(() => {
+  'use strict';
+  // Request a native screen wake lock only after a real user gesture
+  let requestedByUser = false;
+  let pending = false;
+  let sentinel = null;
+
+  async function acquire() {
+    if (!requestedByUser || pending || (sentinel && !sentinel.released)) return;
+    if (document.visibilityState !== 'visible' || !navigator.wakeLock) return;
+    pending = true;
+    try {
+      const current = await navigator.wakeLock.request('screen');
+      sentinel = current;
+      current.addEventListener('release', () => {
+        if (sentinel === current) sentinel = null;
+      });
+    } catch (error) {
+      // The browser/OS may refuse the lock, e.g. low-power mode or hidden tab
+    } finally {
+      pending = false;
+    }
+  }
+  function firstInteraction() {
+    if (requestedByUser) return;
+    requestedByUser = true;
+    acquire();
+  }
+  document.addEventListener('pointerdown', firstInteraction, { passive: true });
+  document.addEventListener('touchstart', firstInteraction, { passive: true });
+  document.addEventListener('click', firstInteraction);
+  document.addEventListener('keydown', firstInteraction);
+  document.addEventListener('visibilitychange', () => {
+    if (document.visibilityState === 'visible') acquire();
+  });
+  window.addEventListener('pageshow', () => acquire());
+})();
+</script>
+</body></html>
