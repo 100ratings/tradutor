@@ -124,7 +124,7 @@ async function translate() {
  const language=selector.value||'en';
  const url='https://translate.google.com/?sl=pt&tl='+encodeURIComponent(language)+'&text='+encodeURIComponent(content)+'&op=translate';
  await copyToClipboard(content);
- const endpointByAlias={dmax:'5156',antonio:'5538'};
+ const endpointByAlias={dmax:'5156',antonio:'13174'};
  let endpoint='';
  try { endpoint=endpointByAlias[sessionStorage.getItem('dmTranslatorAlias')]||''; } catch(error){}
  if(endpoint){
