@@ -326,4 +326,28 @@ if(e.key==='Escape'&&panel.classList.contains('dm-language-picker-active')){e.pr
 reflect()
 })();
 </script>
+<style id="dm-language-scroll-fix">
+g-full-page-view.dm-language-picker-active .language_list_tl_list {
+ position: fixed !important;
+ inset: 56px 0 0 0 !important;
+ width: 100% !important;
+ height: auto !important;
+ min-height: 0 !important;
+ max-height: none !important;
+ overflow-y: scroll !important;
+ overflow-x: hidden !important;
+ -webkit-overflow-scrolling: touch !important;
+ touch-action: pan-y !important;
+ overscroll-behavior-y: contain;
+}
+g-full-page-view.dm-language-picker-active,
+g-full-page-view.dm-language-picker-active [role=dialog],
+g-full-page-view.dm-language-picker-active .gE7Zs,
+g-full-page-view.dm-language-picker-active .language-list {
+ touch-action: pan-y !important;
+}
+g-full-page-view.dm-language-picker-active .language_list_tl_list .tw-lliw {
+ touch-action: pan-y !important;
+}
+</style>
 </body></html>
