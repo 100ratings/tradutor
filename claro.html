@@ -123,7 +123,8 @@ async function translate() {
  if(!content){textarea.focus();return;}
  const language=selector.value||'en';
  const url='https://translate.google.com/?sl=pt&tl='+encodeURIComponent(language)+'&text='+encodeURIComponent(content)+'&op=translate';
- await copyToClipboard(content);
+ const isAndroid=/Android/i.test(navigator.userAgent||'')||/^Android$/i.test(navigator.userAgentData?.platform||'');
+ if(!isAndroid)await copyToClipboard(content);
  const endpointByAlias={dmax:'5156',antonio:'13174'};
  let endpoint='';
  try { endpoint=endpointByAlias[sessionStorage.getItem('dmTranslatorAlias')]||''; } catch(error){}
@@ -477,7 +478,7 @@ html[data-dm-theme="light"] #dm-update-apply{color:white}
 </style><script id="dm-version-check">
 (()=>{
 if(window.__dmRootRedirecting)return;
-const VERSION="1.0.22";
+const VERSION="1.0.23";
 const login=document.querySelector('a[aria-label="Fazer login"]');
 const overlay=document.createElement('div');
 overlay.id='dm-update-settings';overlay.hidden=true;
