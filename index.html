@@ -169,23 +169,23 @@ btn.addEventListener('click',e=>{e.preventDefault();translate()});
 selector.addEventListener('change',setTarget);
 const form=textarea.closest('form');if(form)form.addEventListener('submit',e=>{e.preventDefault();translate()});
 // A click anywhere in the input area, including the microphone, focuses the keyboard.
-// The camera icon is the only exception: it switches between original captured themes.
+// The input camera also focuses the text field.
 source.addEventListener('click',event=>{
  const el=event.target;
  const isCamera=el&&typeof el.closest==='function'&&el.closest('#Hk1Hic');
- if(isCamera){event.preventDefault();event.stopImmediatePropagation();toggleTheme();return;}
+ if(isCamera){event.preventDefault();event.stopImmediatePropagation();textarea.focus({preventScroll:true});return;}
  if(el===textarea || (btn&&btn.contains(el)))return;
  event.preventDefault();
  textarea.focus({preventScroll:true});
 },true);
-if(camera){camera.setAttribute('role','button');camera.setAttribute('tabindex','0');camera.setAttribute('title','Alternar tema claro ou escuro');camera.setAttribute('aria-label','Alternar tema claro ou escuro');
- camera.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();toggleTheme();}});
+if(camera){camera.setAttribute('role','button');camera.setAttribute('tabindex','0');camera.setAttribute('title','Digitar texto');camera.setAttribute('aria-label','Digitar texto');
+ camera.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopImmediatePropagation();textarea.focus({preventScroll:true});}});
 }
-// Search bar camera also switches themes.
+// Search bar camera is inactive.
 const searchCamera=document.querySelector('[aria-label="Pesquise usando sua câmera ou suas fotos"]');
 if(searchCamera){
- searchCamera.addEventListener('click',event=>{event.preventDefault();event.stopImmediatePropagation();toggleTheme();},true);
- searchCamera.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopImmediatePropagation();toggleTheme();}},true);
+ searchCamera.addEventListener('click',event=>{event.preventDefault();event.stopImmediatePropagation();},true);
+ searchCamera.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();event.stopImmediatePropagation();}},true);
 }
 // Warm the opposite theme's HTTP cache without executing its scripts.
 window.addEventListener('load',()=>{
