@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html data-dm-theme="dark" itemscope="" itemtype="http://schema.org/SearchResultsPage" lang="pt-BR"><head><meta name="color-scheme" content="light dark"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#202124"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><style id="dm-initial-background">html{background:#202124;color-scheme:dark}html[data-dm-theme="light"]{background:#fff;color-scheme:light}html[data-dm-starting] body{opacity:0!important;pointer-events:none!important}</style><base href="/"><script>(function(){
+<html data-dm-theme="dark" itemscope="" itemtype="http://schema.org/SearchResultsPage" lang="pt-BR"><head><meta name="color-scheme" content="light dark"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#000000"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#ffffff"><style id="dm-initial-background">html{background:#202124;color-scheme:dark}html[data-dm-theme="light"]{background:#fff;color-scheme:light}html[data-dm-theme="dark"][data-dm-starting]{background:#000!important}html[data-dm-starting] body{opacity:0!important;pointer-events:none!important}</style><base href="/"><script>(function(){
 'use strict';
 var path=location.pathname.replace(/\/+$/, '')||'/';
 var appPaths=['/','/index.html','/claro.html'];
@@ -37,7 +37,11 @@ try {
  const root=document.documentElement;
  root.setAttribute('data-dm-starting','');
  document.addEventListener('DOMContentLoaded',function(){
-   function show(){root.removeAttribute('data-dm-starting');}
+   function show(){
+     root.removeAttribute('data-dm-starting');
+     const bar=document.querySelector('meta[name="theme-color"][media="(prefers-color-scheme: dark)"]');
+     if(bar)bar.content='#202124';
+   }
    const fallback=setTimeout(show,650);
    void document.body.offsetHeight;
    const ready=[document.fonts.ready];
@@ -553,7 +557,7 @@ reflect()
 <script id="dm-version-check">
 (()=>{
 if(window.__dmRootRedirecting)return;
-const VERSION="1.0.30";
+const VERSION="1.0.31";
 const login=document.querySelector('a[aria-label="Fazer login"]');
 const overlay=document.createElement('div');
 overlay.id='dm-update-settings';overlay.hidden=true;
